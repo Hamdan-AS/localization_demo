@@ -1,0 +1,32 @@
+# ROS 2 build output
+build/
+install/
+log/
+
+# Recorded and derived sensor data
+*.bag
+*.db3
+*.mcap
+*.csv
+
+# Python caches and test output
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs, archives, and local environment files
+*.log
+*.zip
+*.tar
+*.tar.gz
+.env
+.env.*
+!.env.example
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+*~

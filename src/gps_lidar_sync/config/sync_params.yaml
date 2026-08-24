@@ -1,0 +1,33 @@
+gps_lidar_sync:
+  ros__parameters:
+    gps_topic: /fix
+    lidar_topic: /rslidar_points
+    velocity_topic: /vel
+    velocity_enabled: true
+    gps_qos_reliability: best_effort
+    lidar_qos_reliability: best_effort
+    velocity_qos_reliability: best_effort
+    output_qos_reliability: reliable
+    qos_depth: 20
+    matching_timestamp_source: receipt
+    gps_lidar_time_offset_sec: 0.0
+    max_residual_sec: 3.5
+    max_gps_age_sec: 3.5
+    processing_delay_sec: 0.10
+    gps_queue_max_size: 20
+    lidar_queue_max_size: 15
+    velocity_queue_max_size: 20
+    queue_max_age_sec: 5.0
+    max_position_covariance: 25.0
+    require_known_covariance: true
+    match_rate_hz: 20.0
+    max_frames_per_cycle: 20
+    diagnostic_period_sec: 1.0
+    gps_dropout_warn_sec: 5.0
+    moving_speed_threshold_mps: 0.05
+    frame_id: map
+    path_max_poses: 5000
+    static_reference_valid: false
+    static_reference_latitude_deg: 0.0
+    static_reference_longitude_deg: 0.0
+    static_reference_altitude_m: 0.0

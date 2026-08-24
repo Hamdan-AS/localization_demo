@@ -1,0 +1,27 @@
+gps_velocity_localization:
+  ros__parameters:
+    gps_topic: /sync/fresh_fix
+    velocity_topic: /vel
+    odometry_topic: /odometry/filtered
+    path_topic: /localization/path
+    distance_topic: /localization/distance_travelled_m
+    map_frame: map
+    odom_frame: odom
+    base_frame: base_link
+    velocity_frame: enu
+    velocity_scale: 1.0
+    velocity_variance_m2s2: 0.25
+    gps_default_position_variance_m2: 9.0
+    initial_position_variance_m2: 25.0
+    initial_velocity_variance_m2s2: 4.0
+    acceleration_noise_mps2: 1.0
+    minimum_heading_speed_mps: 0.05
+    max_prediction_dt_sec: 10.0
+    path_append_distance_m: 0.25
+    path_max_poses: 5000
+    publish_rate_hz: 20.0
+    origin_use_first_fix: true
+    origin_latitude_deg: 0.0
+    origin_longitude_deg: 0.0
+    origin_altitude_m: 0.0
+    max_position_covariance: 25.0
