@@ -1,4 +1,4 @@
-# Localization_DEMO
+# Localization_Demo
 
 A ROS 2 Humble demonstration of causal GPS and LiDAR timestamp association,
 GPS-based local ENU positioning, and RViz visualization.
