@@ -21,8 +21,15 @@ source install/setup.bash
 ros2 launch gps_lidar_sync demo.launch.py
 ```
 
-The dashboard's optional static GPS reference is disabled by default. Configure
-it at runtime with ROS parameters if your application needs it.
+This one launch file starts synchronization, localization, the LiDAR transform,
+and RViz. In a second terminal, replay a bag with `ros2 bag play <bag> --clock`.
+
+| Argument | Default | Use |
+|---|---|---|
+| `use_sim_time` | `true` | Set to `false` for live sensors |
+| `rviz` | `true` | Set to `false` to run without a display |
+| `params_file` | `config/params.yaml` | Parameters for both nodes |
+| `lidar_x`, `lidar_y`, `lidar_z`, `lidar_yaw`, `lidar_pitch`, `lidar_roll` | `0.0254`, then `0.0` | LiDAR mounting position on `base_link` |
 
 ## Privacy
 

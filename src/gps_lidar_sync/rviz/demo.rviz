@@ -198,31 +198,6 @@ Visualization Manager:
         Reliability Policy: Reliable
         Value: /odometry/filtered
       Value: true
-    - Class: rviz_default_plugins/Marker
-      Enabled: true
-      Name: Initial GPS reference
-      Namespaces:
-        gps_lidar_sync_reference: true
-      Topic:
-        Depth: 5
-        Durability Policy: Volatile
-        Filter size: 10
-        History Policy: Keep Last
-        Reliability Policy: Reliable
-        Value: /sync/static_reference
-      Value: true
-    - Class: rviz_default_plugins/MarkerArray
-      Enabled: true
-      Name: Synchronization status
-      Namespaces:
-        gps_lidar_sync_status: true
-      Topic:
-        Depth: 5
-        Durability Policy: Volatile
-        History Policy: Keep Last
-        Reliability Policy: Reliable
-        Value: /sync/diagnostic_markers
-      Value: true
     - Class: rviz_default_plugins/TF
       Enabled: true
       Frame Timeout: 15

@@ -8,8 +8,6 @@ find_package(std_msgs REQUIRED)
 
 rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/GpsLidarAssociation.msg"
-  "msg/StampedMetric.msg"
-  "msg/SyncMetrics.msg"
   DEPENDENCIES builtin_interfaces std_msgs
 )
 

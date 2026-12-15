@@ -15,24 +15,12 @@ class GpsSample:
     stamp_sec: float
     msg: object
     used_count: int = 0
-    arrival_sec: float = 0.0
-    size_bytes: int = 0
 
 
 @dataclass
 class LidarFrame:
     stamp_sec: float
     msg: object
-    arrival_sec: float = 0.0
-    size_bytes: int = 0
-
-
-@dataclass
-class VelocitySample:
-    stamp_sec: float
-    msg: object
-    arrival_sec: float = 0.0
-    size_bytes: int = 0
 
 
 @dataclass

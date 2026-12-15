@@ -1,5 +1,5 @@
 from gps_lidar_sync.matcher import GpsSample, LidarFrame, MatchStatus, Matcher
-from gps_lidar_sync.queue_manager import BoundedQueue, EvictReason
+from gps_lidar_sync.queue_manager import BoundedQueue
 
 
 def test_causal_match_rejects_future_gps():
@@ -38,10 +38,7 @@ def test_oldest_queue_item_is_evicted():
     queue.push(GpsSample(1.0, None), 1.0)
     queue.push(GpsSample(2.0, None), 2.0)
     queue.push(GpsSample(3.0, None), 3.0)
-    assert len(queue) == 2
-    eviction = queue.drain_evictions()[0]
-    assert eviction.stamp_sec == 1.0
-    assert eviction.reason == EvictReason.OVERFLOW
+    assert [sample.stamp_sec for sample in queue] == [2.0, 3.0]
 
 
 def test_distinguishes_age_from_residual_rejection():
@@ -65,17 +62,15 @@ def test_queue_orders_out_of_order_samples():
 
 def test_duplicate_does_not_consume_queue_memory():
     queue = BoundedQueue(3, 10.0)
-    assert queue.push(GpsSample(1.0, None, size_bytes=200), 1.0)
-    assert not queue.push(GpsSample(1.0, None, size_bytes=200), 1.0)
+    assert queue.push(GpsSample(1.0, None), 1.0)
+    assert not queue.push(GpsSample(1.0, None), 1.0)
     assert len(queue) == 1
-    assert queue.size_bytes == 200
-    assert queue.drain_evictions()[0].reason == EvictReason.DUPLICATE
 
 
-def test_stale_eviction_does_not_retain_message():
+def test_stale_samples_are_evicted():
     queue = BoundedQueue(3, 1.0)
-    queue.push(GpsSample(1.0, object(), size_bytes=200), 1.0)
+    queue.push(GpsSample(1.0, None), 1.0)
+    queue.evict_stale(2.0)
+    assert len(queue) == 1
     queue.evict_stale(2.1)
-    eviction = queue.drain_evictions()[0]
-    assert not hasattr(eviction, "item")
-    assert queue.size_bytes == 0
+    assert queue.empty
